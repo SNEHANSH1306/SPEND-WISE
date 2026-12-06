@@ -4,9 +4,9 @@ import { LayoutDashboard, ArrowLeftRight, PiggyBank, FileText, UserCircle, LogOu
 import { useAuth } from '../context/AuthContext.jsx';
 
 const links = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
-  { to: '/budgets', label: 'Budgets', icon: PiggyBank },
+  { to: '/', label: 'Dashboard', short: 'Home', icon: LayoutDashboard, end: true },
+  { to: '/transactions', label: 'Transactions', short: 'History', icon: ArrowLeftRight },
+  { to: '/budgets', label: 'Budgets', short: 'Budget', icon: PiggyBank },
   { to: '/reports', label: 'Reports', icon: FileText },
   { to: '/profile', label: 'Profile', icon: UserCircle },
 ];
@@ -53,8 +53,8 @@ export default function Layout() {
       <main className="main"><Outlet /></main>
 
       <nav className="bottom-nav">
-        {links.map(({ to, label, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end}><Icon size={21} /><span>{label}</span></NavLink>
+        {links.map(({ to, label, short, icon: Icon, end }) => (
+          <NavLink key={to} to={to} end={end}><Icon size={21} /><span>{short || label}</span></NavLink>
         ))}
       </nav>
     </div>
